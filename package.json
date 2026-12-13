@@ -1,0 +1,12 @@
+{
+  "name": "subnetscope",
+  "version": "0.1.0",
+  "description": "SubnetScope — Bittensor subnet health monitor for developers and operators",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check src/scope.mjs && node --check src/taoswap.mjs && node --check src/demo-data.mjs && node --check public/app.js"
+  }
+}

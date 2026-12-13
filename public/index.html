@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubnetScope — Bittensor Subnet Health Monitor</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>SubnetScope</h1>
+    <p class="sub">Bittensor subnet health at a glance — emission, pool depth, holders, deregistration risk.</p>
+  </div>
+  <span id="modeBadge" class="badge">loading…</span>
+</header>
+<div id="demoBanner" class="banner" hidden></div>
+
+<section class="cards" id="summaryCards"></section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search name or netuid…" aria-label="Search">
+  <select id="status" aria-label="Status filter">
+    <option value="">All statuses</option>
+    <option value="healthy">Healthy</option>
+    <option value="watch">Watch</option>
+    <option value="risk">At risk</option>
+  </select>
+  <label>Min emission % <input id="minEmission" type="number" min="0" step="0.1" placeholder="0"></label>
+  <label>Min volume $ <input id="minVolume" type="number" min="0" step="1000" placeholder="0"></label>
+  <select id="sort" aria-label="Sort">
+    <option value="score">Sort: health score</option>
+    <option value="emission">Sort: emission</option>
+    <option value="volume">Sort: volume 24h</option>
+    <option value="marketcap">Sort: market cap</option>
+    <option value="change24h">Sort: price 24h</option>
+    <option value="holders">Sort: holders</option>
+    <option value="netuid">Sort: netuid</option>
+  </select>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <button id="exportCsv" type="button">Export watchlist CSV</button>
+</section>
+
+<main class="layout">
+  <div class="tableWrap">
+    <table>
+      <thead><tr>
+        <th>★</th><th>Subnet</th><th>Score</th><th>Status</th><th>Alpha price (TAO)</th>
+        <th>24h</th><th>7d</th><th>Emission</th><th>Volume 24h</th><th>Holders</th><th>Top-10</th><th>Dereg risk</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty" hidden>No subnets match these filters.</p>
+  </div>
+  <aside id="detail" class="detail"><p class="muted">Select a subnet to see its score breakdown.</p></aside>
+</main>
+
+<section class="method">
+  <h2>How the health score works</h2>
+  <p>The 0–100 score is SubnetScope's own transparent calculation, not a Taoswap or Bittensor field:
+  emission share (20), alpha pool depth (20), 24h volume (15), holders &amp; concentration (15),
+  7-day price trend (10), deregistration risk (10), active miners (10). Hard caps apply for high
+  deregistration risk, zero emission, and very thin pools. Healthy ≥ 65, Watch 45–64, At risk &lt; 45.
+  It is a monitoring aid for developers and operators, not financial or staking advice.</p>
+  <p id="sourceLine" class="muted"></p>
+</section>
+
+<footer>Data by <a href="https://taoswap.org" rel="noopener">Taoswap</a> public API · SubnetScope is an independent monitoring tool, not affiliated with Bittensor or Taoswap.</footer>
+<script src="app.js"></script>
+</body>
+</html>
