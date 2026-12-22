@@ -22,6 +22,73 @@ is in [`docs/demo-narrated.mp4`](docs/demo-narrated.mp4). Screenshots were
 captured on 13 December 2026 from live Taoswap data: 137 subnets monitored,
 34 Healthy, 49 Watch, 54 At risk.
 
+## Try it in two minutes, no wallet needed
+
+1. `npm start`, then open http://localhost:3000 — live data loads from the
+   public Taoswap API, no key or account required. The header shows the
+   source endpoint and fetch time.
+2. Click the **At risk** filter (or open `/?status=risk`) and pick any
+   subnet: the detail panel shows every score component with the raw
+   figure behind it, plus plain-language status reasons.
+3. Open `/?netuid=64` for a large, established subnet and compare its
+   component breakdown with the at-risk one.
+4. Star two or three subnets into the watchlist and export it as CSV —
+   that file is the shareable artefact an analyst can send to a team.
+5. No network? `SUBNETSCOPE_DEMO=1 npm start` runs the same UI on clearly
+   labelled invented sample data.
+
+## Short pitch and go-to-market
+
+SubnetScope is a read-only health monitor for Bittensor developers, subnet
+operators, and TAO holders who need to understand subnet conditions without
+manually comparing raw explorer metrics. It combines emission share, alpha
+pool depth, trading volume, holder concentration, seven-day price trend,
+deregistration risk, and active miners into a transparent 0–100 health
+score. Every score component shows the raw figure behind it, so users can
+audit the result instead of trusting a black box.
+
+The first users are subnet teams checking whether their market and
+participation signals are weakening, developers evaluating which subnets to
+build on, and community analysts who need a fast watchlist with CSV export.
+Distribution starts with the open-source repository, Bittensor community
+channels, and direct outreach to subnet teams whose public metrics are
+already covered. The core monitor can remain free and open source;
+sustainability can come from hosted alerts, historical snapshots, API
+access, and team dashboards. The roadmap is alerting for score and
+deregistration-risk changes, historical health trends, and additional
+independent data sources to reduce reliance on a single API.
+
+SubnetScope does not connect a wallet, stake, trade, or provide financial
+advice. Its value is operational visibility: helping Bittensor participants
+notice weakening subnets earlier and investigate the underlying figures
+before making their own decisions.
+
+## Why Bittensor — differentiation
+
+Explorers and subnet lists already show the raw numbers: price, emission,
+holders, volume. What they do not give is a verdict with reasons. A subnet
+can look fine on price while its pool is too thin to exit, its emission is
+near zero, its top 10 holders own most of the alpha, or it is drifting
+toward the deregistration prune zone — and each of those facts lives in a
+different column.
+
+SubnetScope's differentiation is the layer on top of the raw data:
+
+- **One auditable score, not a black box.** Seven components, each showing
+  its raw input, weight, and points, so any score can be recomputed by
+  hand from the detail panel.
+- **Hard caps for fatal signals.** High/critical deregistration risk caps
+  the score at 44, zero emission at 64, pool depth under $2k at 54 — a
+  single dangerous signal cannot be averaged away by good marketing
+  numbers. Data that is missing or stale never reads as healthy.
+- **Status with plain-language reasons** (Healthy / Watch / At risk), so a
+  subnet operator sees *why* their subnet is weakening, not just a number.
+- **An artefact, not just a screen.** Watchlist plus CSV export turns a
+  check into something a team can share and track over time.
+- **Honest by construction.** Read-only, no wallet, demo data labelled,
+  missing fields shown as unknown, and the score explicitly labelled as
+  this project's calculation — never a staking recommendation.
+
 ## Features
 
 - Network summary: subnets monitored, Healthy / Watch / At risk counts,
@@ -49,6 +116,7 @@ npm start          # http://localhost:3000
 PORT=8080 npm start
 SUBNETSCOPE_DEMO=1 npm start   # force labelled demo data
 npm run check      # syntax-check all source files
+npm test           # scoring unit tests (hard caps, status thresholds)
 ```
 
 ## How Bittensor data is used
@@ -86,6 +154,35 @@ Hard caps: high/critical deregistration risk caps at 44, zero emission caps
 at 64, pool depth under $2k caps at 54. Status: Healthy ≥ 65, Watch 45–64,
 At risk < 45. Every component shows its raw input in the detail panel so
 any score can be audited by hand.
+
+## For judges: where each deliverable lives
+
+| Official deliverable | Where to verify it |
+| --- | --- |
+| Project overview and track | Top of this README; Developer Tools & Infrastructure (monitoring/analytics) |
+| Open-source repo with setup and technical docs | This repo: Setup, How Bittensor data is used, Health score methodology; MIT license |
+| Working prototype | `npm start` (live Taoswap data, no key); screenshots above; labelled demo mode offline |
+| Demo video / walkthrough | [`docs/demo-narrated.mp4`](docs/demo-narrated.mp4), 85 seconds, English narration |
+| Short pitch / go-to-market | "Short pitch and go-to-market" section above |
+| Testnet deployment and NetUID | Not applicable — required only for Track 1 (Build a Subnet); this is Track 2 |
+
+## What is known, estimated, and unknown
+
+- **Known (reported by the source):** emission share, alpha price and
+  changes, market cap, 24h volume, holder count, top-10 share, active
+  miners, pool depth, and deregistration risk come from the Taoswap public
+  API response; the UI shows the endpoint and fetch time, and every score
+  component displays its raw input.
+- **Estimated (this project's calculation):** the 0–100 health score, its
+  component weights, hard caps, and Healthy / Watch / At risk status are
+  SubnetScope heuristics, labelled as such in the UI. They summarise the
+  reported figures; they are not Taoswap or Bittensor fields and not a
+  staking recommendation.
+- **Unknown (shown as unknown, never invented):** any field Taoswap does
+  not report for a subnet — for example deregistration risk, active
+  miners, or price history for very new subnets — is displayed as unknown
+  and scores conservatively instead of being filled in. Subnet quality,
+  incentive design, and team credibility are not assessed at all.
 
 ## Guardrails
 
